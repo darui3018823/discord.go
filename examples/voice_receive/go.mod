@@ -16,6 +16,6 @@ require (
 	github.com/pion/randutil v0.1.0 // indirect
 	github.com/thomas-vilte/mls-go v1.6.0 // indirect
 	golang.org/x/crypto v0.60.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 )
