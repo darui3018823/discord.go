@@ -35,3 +35,34 @@ implementations:
 
 Future reconciliations should append a dated section instead of rewriting past
 decisions. This preserves an auditable compatibility history.
+
+## 2026-12-22 dgo port
+
+discord.go's root package was copied from dgo, so Discord API additions made in
+dgo are ported here rather than reimplemented. This port brings over
+[dgo#5](https://github.com/darui3018823/dgo/pull/5) (merged 2026-12-20), which
+compared dgo with the official
+[Discord API documentation](https://github.com/discord/discord-api-docs)
+through 2026-12-18, and the CDN work in
+[dgo#7](https://github.com/darui3018823/dgo/pull/7):
+
+| Discord change | discord.go addition |
+| --- | --- |
+| Overflow Menu, Menu Action Item, Collapsible, Color Picker components; Thumbnail `size` (2026-12-17) | `OverflowMenu`, `MenuActionItem`, `Collapsible`, `ColorPicker`, `Thumbnail.Size`, modal validation for Color Picker, and `bot.ModalContext.Color` |
+| `actor` on bot join messages (2026-11-30) | `Message.Actor` |
+| Audio link previews (2026-11-23) | `EmbedTypeAudio`, `MessageEmbed.Audio` |
+| Channel obfuscation (2026-08-12, live 2026-11-16) | `ChannelFlagObfuscated`, `Channel.IsObfuscated`, `ObfuscatedChannelName` |
+| Member and role permission endpoints (2026-10-30) | `GuildMemberPermissions`, `GuildRolePermissions`, `ChannelMemberPermissions`, `ChannelRolePermissions` |
+| Channel and role position audit log events (2026-10-29) | `AuditLogActionChannelPositionUpdate`, `AuditLogActionRolePositionUpdate` |
+| Content scanning flags (2026-10-28) | Attachment, embed and unfurled media item flags, `ContentScanMetadata` |
+| Component embeds (2026-10-05) | `EmbedTypeComponents`, `MessageEmbed.Components` |
+| Invite target user endpoints (2026-09-18) | `ChannelInviteCreateComplex`, `InviteTargetUserAdd`, `InviteTargetUserRemove`, `InviteTargetUsersBulkAdd`, `InviteTargetUsersBulkDelete` |
+| `shard` param for Get Current User Guilds (2026-09-15) | `UserGuildsComplex` with `UserGuildsParams.Shard` |
+| `PRUNE_REQUIRES_ADMIN` and other guild features (2026-08-27) | `GuildFeaturePruneRequiresAdmin`, `GuildFeatureEnhancedRoleColors`, `GuildFeatureGuildTags`, `GuildFeatureGuestsEnabled` |
+| File type filtering (2026-08-05) | `FileUpload.FileTypes`, `ApplicationCommandOption.FileTypes` |
+| Attachment editing and `is_spoiler` (2026-06-24) | `MessageAttachment.Description`, `MessageAttachment.IsSpoiler`, `MessageSend.Attachments` |
+| AVIF and WebP CDN formats, animated WebP and AVIF with `animated=true` | `ImageFormat` and `AvatarURLWithFormat`, `BannerURLWithFormat` and `IconURLWithFormat` on `User`, `Member`, `Guild`, `GuildPreview` and `Role` |
+| Avatar decoration images in PNG, JPEG, WebP and AVIF | `EndpointAvatarDecoration`, `EndpointCDNAvatarDecorations`, `AvatarDecorationData.URL` |
+
+Not added: Identify `capabilities` (Discord documents no capability values
+yet) and Social SDK client releases (not part of the bot API).

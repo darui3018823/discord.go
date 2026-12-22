@@ -50,6 +50,17 @@ These changes land in the next release after v1.1.0:
   that matches them with `var restErr *RESTError; errors.As(err, &restErr)`
   needs no change. Code that used the value types `RESTError` or
   `RateLimitError` as an `error` must switch to the pointer types.
+- `MessageAttachment` is no longer comparable, because `ClipParticipants` is
+  a slice. Compare attachment `ID` fields instead of attachment values, and do
+  not use attachment values as map keys.
+- `MessageEmbed` has an `UnmarshalJSON` method. A struct that embeds
+  `MessageEmbed` inherits it, so `json.Unmarshal` fills only the embed fields.
+  Use a named field instead of embedding, or give the struct its own
+  `UnmarshalJSON`.
+- Attachments from a received message that are passed back in
+  `MessageEdit.Attachments` now also send their title, alt text, placeholder
+  and clip fields. An empty `Description` is not sent, so it does not clear
+  existing alt text.
 
 ## Migrating the module path
 
