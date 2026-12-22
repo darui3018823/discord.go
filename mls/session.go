@@ -413,8 +413,18 @@ func (s *GroupSession) ProcessWelcome(data []byte) error {
 	}
 
 	oldState, _ := s.loadStateLocked()
+	if len(oldState) > 0 {
+		// mls-go v1.7.0+ refuses to join over an existing group ID
+		// (RFC 9420 §12.4.3), so drop the local pending group first.
+		if _, err := s.client.LeaveGroup(context.Background(), s.groupID); err != nil {
+			return fmt.Errorf("dropping pending MLS group: %w", err)
+		}
+	}
 	joinedGroupID, err := s.client.JoinGroup(context.Background(), data)
 	if err != nil {
+		if len(oldState) > 0 {
+			_ = s.saveStateLocked(oldState)
+		}
 		return fmt.Errorf("joining MLS group: %w", err)
 	}
 	rollback := func(processErr error) error {
