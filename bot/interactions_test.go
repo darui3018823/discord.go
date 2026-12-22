@@ -119,6 +119,41 @@ func TestModalTextSupportsLabelComponents(t *testing.T) {
 	}
 }
 
+func TestModalColorReadsColorPickerInsideLabel(t *testing.T) {
+	chosen := 0x5865F2
+	ctx := &ModalContext{Data: dgo.ModalSubmitInteractionData{Components: []dgo.MessageComponent{
+		&dgo.Label{Component: &dgo.TextInput{CustomID: "name", Value: "role"}},
+		&dgo.Label{Component: &dgo.ColorPicker{CustomID: "accent", Value: &chosen}},
+		dgo.Label{Component: dgo.ColorPicker{CustomID: "optional"}},
+	}}}
+	got, err := ctx.Color("accent")
+	if err != nil || got == nil || *got != chosen {
+		t.Fatalf("Color(accent) = %v, %v", got, err)
+	}
+	if got, err := ctx.Color("optional"); err != nil || got != nil {
+		t.Fatalf("Color(optional) = %v, %v", got, err)
+	}
+	if _, err := ctx.Color("name"); !errors.Is(err, ErrOptionNotFound) {
+		t.Fatalf("Color on a text input error = %v", err)
+	}
+	if _, err := ctx.Color("missing"); !errors.Is(err, ErrOptionNotFound) {
+		t.Fatalf("missing Color error = %v", err)
+	}
+}
+
+func TestModalColorDecodesSubmittedPayload(t *testing.T) {
+	var data dgo.ModalSubmitInteractionData
+	payload := `{"custom_id":"theme","components":[{"type":18,"id":1,"component":{"type":28,"id":2,"custom_id":"accent","value":16711680}}]}`
+	if err := json.Unmarshal([]byte(payload), &data); err != nil {
+		t.Fatal(err)
+	}
+	ctx := &ModalContext{Data: data}
+	got, err := ctx.Color("accent")
+	if err != nil || got == nil || *got != 0xFF0000 {
+		t.Fatalf("Color(accent) = %v, %v", got, err)
+	}
+}
+
 func TestComponentErrorsAndPanicsUseInteractionErrorHandler(t *testing.T) {
 	framework := newTestBot(t)
 	var got []error
