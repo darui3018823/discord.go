@@ -123,6 +123,9 @@ client.RegisterModal("profile-edit", func(ctx *bot.ModalContext) error {
 })
 ```
 
+`ctx.Color` reads a `ColorPicker` placed inside a `Label`. It returns the RGB
+integer, or nil when an optional picker was left empty.
+
 Autocomplete is attached to the command or leaf subcommand option. The router
 passes the focused option and supplies a response helper that enforces
 Discord's choice limit.

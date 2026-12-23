@@ -346,6 +346,50 @@ func (c *ModalContext) Text(customID string) (string, error) {
 	return "", fmt.Errorf("%w: modal field %s", ErrOptionNotFound, customID)
 }
 
+// Color returns a submitted color-picker value by custom ID. The value is an
+// RGB integer from 0x000000 to 0xFFFFFF. It is nil when the picker is not
+// required and the user chose no color.
+func (c *ModalContext) Color(customID string) (*int, error) {
+	for _, component := range c.Data.Components {
+		if picker, ok := findModalColorPicker(component, customID); ok {
+			return picker.Value, nil
+		}
+	}
+	return nil, fmt.Errorf("%w: modal field %s", ErrOptionNotFound, customID)
+}
+
+func findModalColorPicker(component dgo.MessageComponent, customID string) (dgo.ColorPicker, bool) {
+	switch value := component.(type) {
+	case *dgo.ColorPicker:
+		if value != nil && value.CustomID == customID {
+			return *value, true
+		}
+	case dgo.ColorPicker:
+		return value, value.CustomID == customID
+	case *dgo.ActionsRow:
+		if value != nil {
+			for _, child := range value.Components {
+				if picker, ok := findModalColorPicker(child, customID); ok {
+					return picker, true
+				}
+			}
+		}
+	case dgo.ActionsRow:
+		for _, child := range value.Components {
+			if picker, ok := findModalColorPicker(child, customID); ok {
+				return picker, true
+			}
+		}
+	case *dgo.Label:
+		if value != nil {
+			return findModalColorPicker(value.Component, customID)
+		}
+	case dgo.Label:
+		return findModalColorPicker(value.Component, customID)
+	}
+	return dgo.ColorPicker{}, false
+}
+
 func findModalText(component dgo.MessageComponent, customID string) (string, bool) {
 	switch value := component.(type) {
 	case *dgo.TextInput:
