@@ -1,11 +1,11 @@
 github.com/cloudflare/circl v1.6.5 h1:O64F26HEqNhznd/hrC5KZXVKYuKM2rx4deZDTc4ihQA=
 github.com/cloudflare/circl v1.6.5/go.mod h1:h5LNyxAc5nTue9DS5jT+48en2PSDYt3zdGnz5OstK6c=
-github.com/darui3018823/opus v1.9.1 h1:MOMlCYLZiZd+IjJ/cDWbOw1baXtjNcBm05LaYju50WQ=
-github.com/darui3018823/opus v1.9.1/go.mod h1:xVZtOowi6n+Ol+I4q8F85gwrvBsx50V0pzq2iKQcM6Q=
+github.com/darui3018823/opus v1.10.0 h1:UarWYHtThHO62sJnsva5DrVz16Yb44Z+43EOAnLp2IQ=
+github.com/darui3018823/opus v1.10.0/go.mod h1:xVZtOowi6n+Ol+I4q8F85gwrvBsx50V0pzq2iKQcM6Q=
 github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 h1:PYKzliEgITjLJoJqbV90S0YRaG8LNAsICH6fp6MApC0=
 github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4/go.mod h1:r4w70xmWCQKmi1ONH4KIaBptdivuRPyosB9RmPlGEwA=
-github.com/thomas-vilte/mls-go v1.10.0 h1:ansTIkjpdvCZI3q2y6QjLIoyzTygZpCLZI3i0fRkuD0=
-github.com/thomas-vilte/mls-go v1.10.0/go.mod h1:pXQnFpK3iBhA0GpmxNlVn8rYzvhlAIQqDwn7mEXVFig=
+github.com/thomas-vilte/mls-go v1.11.0 h1:ywwtwnsy79TB+SyktKDcWIV6UwY6cT06nkPHBpEm/Ow=
+github.com/thomas-vilte/mls-go v1.11.0/go.mod h1:pXQnFpK3iBhA0GpmxNlVn8rYzvhlAIQqDwn7mEXVFig=
 golang.org/x/crypto v0.62.0 h1:fnfBGeDTM7ALeYoo88VbAksoKfWscObCOiUvImAbwZo=
 golang.org/x/crypto v0.62.0/go.mod h1:qywgRrkk8CUzHAezvsBJWGQjrBXHTAgebh8POubonFg=
 golang.org/x/net v0.65.0 h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=
